@@ -10,6 +10,9 @@ export default function decorate(block) {
       if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
       else div.className = 'cards-card-body';
     });
+    // whole-card click area, but only when the card has exactly one link:
+    // a stretched link would cover any others
+    if (li.querySelectorAll('a[href]').length === 1) li.classList.add('cards-card-linked');
     ul.append(li);
   });
   ul.querySelectorAll('picture > img').forEach((img) => img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])));

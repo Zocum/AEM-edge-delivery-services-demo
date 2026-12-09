@@ -1,20 +1,39 @@
 footer {
-  background-color: var(--light-color);
+  margin-top: 64px;
+  background-color: var(--brand-deep);
+  color: var(--background-color);
   font-size: var(--body-font-size-xs);
 }
 
 footer .footer > div {
   margin: auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 40px 24px 32px;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+/* honey links on the deep surface: 6.1:1, underlined (1.4.1) */
+footer a:any-link,
+footer a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+footer :focus-visible {
+  outline-color: var(--accent-color);
+}
+
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: 48px 32px 40px;
   }
 }

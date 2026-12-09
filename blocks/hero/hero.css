@@ -5,43 +5,68 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
+  padding: 56px 24px 64px;
   min-height: 300px;
 
-  /* dark fallback: the text stays readable with no image, or before it loads */
-  background-color: var(--text-color);
+  /* deep evergreen with a soft lighter glow; white text is 7.3:1 or better
+     on every colour of this surface, so it works with no image too */
+  background:
+    radial-gradient(circle at 85% 10%, var(--brand-glow) 0, transparent 60%),
+    var(--brand-deep);
   color: var(--background-color);
+  overflow: hidden;
 
   /* own stacking context: image (-2), overlay (-1), then the text */
   isolation: isolate;
 }
 
-/* WCAG 1.4.3: white text over any photo. 55 % black blended in sRGB keeps even
-   a pure white image at about 4.9:1 against white text. */
-.hero::before {
+/* WCAG 1.4.3: white text over any photo. 78 % evergreen blended in sRGB keeps
+   even a pure white image at 6.2:1 against white text. Only drawn with an image. */
+.hero:has(picture)::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-color: rgb(0 0 0 / 55%);
+  background-color: rgb(10 61 64 / 78%);
+}
+
+.hero > div > div {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* honey accent bar above the heading, decorative */
+.hero h1:first-of-type::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 6px;
+  margin-bottom: 24px;
+  border-radius: 3px;
+  background-color: var(--accent-color);
+}
+
+.hero h1 {
+  max-width: 20ch;
+  margin-top: 0;
+  color: var(--background-color);
 }
 
 .hero p {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: 52ch;
+  font-size: var(--body-font-size-m);
+  line-height: 1.55;
 }
 
 .hero a:any-link {
   color: inherit;
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+/* honey focus ring on the dark surface (6.1:1) */
+.hero :focus-visible {
+  outline-color: var(--accent-color);
 }
 
 .hero picture {
@@ -59,7 +84,15 @@
 }
 
 @media (width >= 900px) {
+  .hero-container .hero-wrapper {
+    max-width: 1264px;
+    margin: 0 auto;
+    padding: 24px 32px 0;
+  }
+
   .hero {
-    padding: 40px 32px;
+    padding: 88px 64px 96px;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-l);
   }
 }

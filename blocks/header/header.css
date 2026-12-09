@@ -4,6 +4,9 @@ header .nav-wrapper {
   width: 100%;
   z-index: 2;
   position: fixed;
+
+  /* inset hairline: keeps the nav exactly --nav-height tall */
+  box-shadow: inset 0 -1px 0 var(--line-color), 0 4px 16px -12px rgb(var(--shadow-rgb) / 40%);
 }
 
 header nav {
@@ -270,4 +273,48 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+/* evergreen & honey: hairline, brand mark, current page */
+header .nav-brand a:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand-deep);
+  font-family: var(--heading-font-family);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* small honey-and-evergreen mark, decorative */
+header .nav-brand a:any-link::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 8px;
+  background:
+    radial-gradient(circle at 70% 30%, var(--accent-color) 0 28%, transparent 30%),
+    var(--brand-deep);
+}
+
+header nav .nav-sections a:any-link {
+  color: var(--dark-color);
+  text-decoration: none;
+}
+
+header nav .nav-sections a:hover {
+  color: var(--brand-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* current page: weight, colour and a teal bar (not colour alone) */
+header nav .nav-sections a[aria-current="page"] {
+  color: var(--brand-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--link-color);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.45em;
 }

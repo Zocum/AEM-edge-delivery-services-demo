@@ -1,19 +1,88 @@
+/* soft mist panel behind the cards (needs to beat main > .section > div) */
+main > .section > .cards-wrapper {
+  position: relative;
+  margin: 24px 8px 0;
+  border-radius: var(--radius-l);
+  padding: 24px;
+  background:
+    radial-gradient(circle at 100% 0, rgb(231 176 75 / 16%) 0, transparent 40%),
+    var(--light-color);
+}
+
 .cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-m);
   background-color: var(--background-color);
+  box-shadow: var(--shadow-m);
+  overflow: hidden;
+}
+
+/* honey top edge, decorative */
+.cards > ul > li::before {
+  content: "";
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent-color), rgb(231 176 75 / 0%));
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: 24px 24px 28px;
+}
+
+.cards .cards-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards .cards-card-body h2,
+.cards .cards-card-body h3,
+.cards .cards-card-body h4 {
+  font-size: var(--heading-font-size-s);
+}
+
+.cards .cards-card-body p {
+  color: var(--dark-color);
+}
+
+/* the link sits at the bottom of the card, with an arrow */
+.cards .cards-card-body p:last-child:has(a) {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.cards .cards-card-body a:any-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--link-color);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* chevron drawn with borders: no generated text, so it's not read out */
+.cards .cards-card-body a:any-link::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  flex: none;
+  margin-inline-start: 0.5em;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: rotate(45deg);
 }
 
 .cards .cards-card-image {
@@ -24,4 +93,67 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+/* whole-card click area: the single link stretches over the card.
+   Screen readers and keyboards still meet exactly one link. */
+.cards .cards-card-linked a:any-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cards .cards-card-linked:hover {
+  box-shadow: var(--shadow-l);
+}
+
+.cards .cards-card-linked:hover a:any-link {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* focus ring around the whole card instead of the small link text */
+@supports selector(:has(*)) {
+  .cards .cards-card-linked:has(a:focus-visible) {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+  }
+
+  .cards .cards-card-linked a:focus-visible {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards > ul > li {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cards .cards-card-linked:hover {
+    transform: translateY(-4px);
+  }
+
+  .cards .cards-card-body a:any-link::after {
+    transition: transform 0.2s ease;
+  }
+
+  .cards .cards-card-linked:hover a:any-link::after {
+    transform: translateX(4px) rotate(45deg);
+  }
+}
+
+@media (forced-colors: active) {
+  .cards > ul > li {
+    border-color: CanvasText;
+  }
+}
+
+@media (width >= 900px) {
+  main > .section > .cards-wrapper {
+    margin: 24px auto 0;
+    padding: 40px;
+  }
 }

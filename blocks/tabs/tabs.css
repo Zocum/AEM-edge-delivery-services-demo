@@ -1,52 +1,59 @@
-/* tabs wrap onto more lines instead of scrolling sideways (reflow at 320px) */
+/* tabs as pills in a mist track; they wrap instead of scrolling (reflow at 320px) */
 .tabs .tabs-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 8px;
-  border-bottom: 1px solid var(--dark-color);
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 16px;
+  border-radius: var(--radius-m);
+  padding: 6px;
+  background-color: var(--light-color);
 }
 
 .tabs .tabs-tab {
-  position: relative;
   min-height: 48px;
   margin: 0;
-  border: 0;
-  padding: 8px 16px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 8px 20px;
   background: transparent;
   color: var(--dark-color);
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-xs);
+  font-weight: 600;
   line-height: 1.25;
   text-align: start;
   cursor: pointer;
 }
 
 .tabs .tabs-tab:hover {
-  color: var(--text-color);
-  text-decoration: underline;
+  background-color: var(--background-color);
+  color: var(--brand-deep);
 }
 
-/* selected: weight + colour + a thick bar, so it never relies on colour alone */
+/* selected: filled deep pill, white bold text. Fill vs track is 10.8:1,
+   so the state never relies on hue alone (WCAG 1.4.1, 1.4.11) */
 .tabs .tabs-tab[aria-selected="true"] {
-  color: var(--text-color);
+  background-color: var(--brand-deep);
+  color: var(--background-color);
   font-weight: 700;
-}
-
-.tabs .tabs-tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 4px;
-  background-color: var(--link-color);
+  box-shadow: var(--shadow-s);
 }
 
 .tabs .tabs-tab:focus-visible {
-  outline: 3px solid var(--link-color);
-  outline-offset: -3px;
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
 }
 
 .tabs .tabs-panel {
-  padding: 16px 0;
+  margin-top: 16px;
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-m);
+  padding: 24px;
+  background-color: var(--background-color);
+  box-shadow: var(--shadow-m);
 }
 
 .tabs .tabs-panel > :nth-child(2) {
@@ -54,13 +61,17 @@
 }
 
 .tabs .tabs-panel:focus-visible {
-  outline: 3px solid var(--link-color);
-  outline-offset: 4px;
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
 }
 
 @media (forced-colors: active) {
-  .tabs .tabs-tab[aria-selected="true"]::after {
-    background-color: Highlight;
+  .tabs .tabs-tab[aria-selected="true"] {
+    border-color: Highlight;
+  }
+
+  .tabs .tabs-panel {
+    border-color: CanvasText;
   }
 }
 
@@ -68,6 +79,12 @@
 @media print {
   .tabs .tabs-list {
     display: none;
+  }
+
+  .tabs .tabs-panel {
+    border: 0;
+    padding: 0;
+    box-shadow: none;
   }
 
   .tabs .tabs-panel[hidden],

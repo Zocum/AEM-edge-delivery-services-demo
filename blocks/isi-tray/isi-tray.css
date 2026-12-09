@@ -1,7 +1,10 @@
 /* inline ISI: full text at the end of the page */
 .isi-tray .isi-tray-inline {
-  border-top: 4px solid var(--isi-accent-color, var(--link-color));
-  padding-top: 8px;
+  border: 1px solid var(--line-color);
+  border-top: 6px solid var(--isi-accent-color, var(--link-color));
+  border-radius: var(--radius-m, 20px);
+  padding: 8px 24px 24px;
+  background-color: var(--background-color);
 }
 
 .isi-tray .isi-tray-inline h2 {
@@ -28,7 +31,7 @@
   box-sizing: border-box;
   border-top: 4px solid var(--isi-accent-color, var(--link-color));
   background-color: var(--background-color);
-  box-shadow: 0 -4px 16px rgb(0 0 0 / 15%);
+  box-shadow: 0 -8px 24px rgb(var(--shadow-rgb, 0 0 0) / 16%);
   color: var(--text-color);
   font-size: var(--body-font-size-xs);
   line-height: var(--isi-tray-line-height);
@@ -52,7 +55,7 @@
   border: 0;
   padding: 8px 24px;
   background: transparent;
-  color: inherit;
+  color: var(--brand-deep, inherit);
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-xs);
   font-weight: 600;
@@ -114,6 +117,12 @@
   font-size: var(--heading-font-size-xs);
 }
 
+/* links in the tray are underlined like running text (WCAG 1.4.1) */
+.isi-tray-panel .isi-tray-content a:any-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* collapsed: a short preview, faded out */
 .isi-tray-panel[data-expanded="false"] .isi-tray-content {
   max-height: calc(var(--isi-tray-preview-lines) * var(--isi-tray-line-height) * 1em);
@@ -156,8 +165,10 @@
     transition: transform 0.3s ease, visibility 0s;
   }
 
+  /* hide instantly: a slide-out would briefly cover whatever just got focus
+     near the inline ISI (WCAG 2.4.11). Only the slide-in is animated. */
   .isi-tray-panel[data-visible="false"] {
-    transition: transform 0.3s ease, visibility 0s 0.3s;
+    transition: none;
   }
 
   .isi-tray-panel .isi-tray-icon::after {

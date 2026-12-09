@@ -1,14 +1,25 @@
 .accordion {
-  border-top: 1px solid var(--dark-color);
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .accordion .accordion-item {
-  border-bottom: 1px solid var(--dark-color);
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-m);
+  background-color: var(--background-color);
+  box-shadow: var(--shadow-s);
+}
+
+/* open item: teal edge and a deeper shadow */
+.accordion .accordion-item:has([aria-expanded="true"]) {
+  border-color: var(--link-color);
+  box-shadow: var(--shadow-m);
 }
 
 .accordion .accordion-heading {
   margin: 0;
-  font-size: var(--heading-font-size-s);
+  font-size: var(--heading-font-size-xs);
 }
 
 .accordion .accordion-heading button {
@@ -18,12 +29,13 @@
   gap: 16px;
   box-sizing: border-box;
   width: 100%;
-  min-height: 48px;
+  min-height: 56px;
   margin: 0;
   border: 0;
-  padding: 12px 4px;
+  border-radius: var(--radius-m);
+  padding: 14px 16px 14px 20px;
   background: transparent;
-  color: var(--text-color);
+  color: var(--brand-deep);
   font: inherit;
   line-height: 1.3;
   text-align: start;
@@ -32,31 +44,44 @@
 
 .accordion .accordion-heading button:hover .accordion-label {
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .accordion .accordion-heading button:focus-visible {
-  outline: 3px solid var(--link-color);
+  outline: 3px solid var(--focus-color);
   outline-offset: 2px;
 }
 
-/* chevron drawn with borders so it follows currentColor and forced colors */
+/* chevron in a mist circle; borders follow currentColor and forced colors */
 .accordion .accordion-icon {
+  position: relative;
   flex: none;
-  width: 0.5em;
-  height: 0.5em;
-  margin-inline-end: 0.25em;
-  border-right: 0.15em solid currentcolor;
-  border-bottom: 0.15em solid currentcolor;
-  transform: translateY(-25%) rotate(45deg);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--light-color);
 }
 
-.accordion [aria-expanded="true"] .accordion-icon {
-  transform: translateY(25%) rotate(-135deg);
+.accordion .accordion-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 9px;
+  height: 9px;
+  margin: auto;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.accordion [aria-expanded="true"] .accordion-icon::after {
+  transform: translateY(2px) rotate(-135deg);
 }
 
 /* no padding on the panel itself: hidden="until-found" collapses it to 0 height */
 .accordion .accordion-panel-body {
-  padding: 0 4px 16px;
+  padding: 0 20px 20px;
+  color: var(--dark-color);
 }
 
 .accordion .accordion-panel-body > :first-child {
@@ -64,7 +89,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .accordion .accordion-icon {
+  .accordion .accordion-item {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .accordion .accordion-icon::after {
     transition: transform 0.2s ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .accordion .accordion-item {
+    border-color: CanvasText;
+  }
+
+  .accordion .accordion-icon {
+    border: 1px solid CanvasText;
   }
 }
