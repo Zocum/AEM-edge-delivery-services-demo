@@ -1,8 +1,8 @@
-# [Product] — fictional pharma brand site on AEM Edge Delivery Services
+# Fictional pharma brand site on AEM Edge Delivery Services
 
 Fictional pharma brand site on AEM Edge Delivery Services, built to get hands-on with EDS.
 
-> **Fictional demo site. Not medical information.** [Product] and [Company] are invented. Any resemblance to a real medicine or company is unintended.
+> **Fictional demo site. Not medical information.** The product is deliberately left unnamed: "[Product]" is a placeholder, so the site can't be mistaken for, or confused with, a real medicine.
 
 ## Live site
 
