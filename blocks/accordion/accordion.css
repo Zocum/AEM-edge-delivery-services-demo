@@ -1,0 +1,70 @@
+.accordion {
+  border-top: 1px solid var(--dark-color);
+}
+
+.accordion .accordion-item {
+  border-bottom: 1px solid var(--dark-color);
+}
+
+.accordion .accordion-heading {
+  margin: 0;
+  font-size: var(--heading-font-size-s);
+}
+
+.accordion .accordion-heading button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  border: 0;
+  padding: 12px 4px;
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+
+.accordion .accordion-heading button:hover .accordion-label {
+  text-decoration: underline;
+}
+
+.accordion .accordion-heading button:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+/* chevron drawn with borders so it follows currentColor and forced colors */
+.accordion .accordion-icon {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline-end: 0.25em;
+  border-right: 0.15em solid currentcolor;
+  border-bottom: 0.15em solid currentcolor;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.accordion [aria-expanded="true"] .accordion-icon {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+/* no padding on the panel itself: hidden="until-found" collapses it to 0 height */
+.accordion .accordion-panel-body {
+  padding: 0 4px 16px;
+}
+
+.accordion .accordion-panel-body > :first-child {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion .accordion-icon {
+    transition: transform 0.2s ease;
+  }
+}
