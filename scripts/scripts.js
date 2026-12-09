@@ -84,6 +84,8 @@ function buildIsiAutoBlock(main) {
   // fragments (nav, footer, the ISI itself) are decorated in detached <main>s
   if (main !== document.querySelector('main')) return;
   if (window.location.pathname.startsWith('/fragments/')) return;
+  // error pages make no product claims, so they carry no ISI
+  if (window.isErrorPage) return;
   if (toClassName(getMetadata('isi')) === 'off') return;
   if (main.querySelector(':scope > div > .isi-tray')) return;
   const section = document.createElement('div');

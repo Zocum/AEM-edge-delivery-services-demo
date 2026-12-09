@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta
@@ -16,20 +16,18 @@
   <meta property="og:title" content="Page not found">
   <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
   <script nonce="aem" type="module">
-    window.addEventListener('load', () => {
-      if (document.referrer) {
-        const { origin, pathname } = new URL(document.referrer);
-        if (origin === window.location.origin) {
-          const backBtn = document.createElement('a');
-          backBtn.classList.add('button', 'error-button-back');
-          backBtn.href = pathname;
-          backBtn.textContent = 'Go back';
-          backBtn.title = 'Go back';
-          const btnContainer = document.querySelector('.button-container');
-          btnContainer.append(backBtn);
-        }
+    // added right away (not on load), so the buttons don't jump after first paint
+    if (document.referrer) {
+      const { origin, pathname } = new URL(document.referrer);
+      if (origin === window.location.origin) {
+        const backBtn = document.createElement('a');
+        backBtn.classList.add('button', 'secondary', 'error-button-back');
+        backBtn.href = pathname;
+        backBtn.textContent = 'Go back';
+        const btnContainer = document.querySelector('.button-container');
+        btnContainer.append(backBtn);
       }
-    });
+    }
   </script>
   <script nonce="aem" type="module">
     import { sampleRUM } from '/scripts/aem.js';
@@ -37,18 +35,61 @@
   </script>
   <link rel="stylesheet" href="/styles/styles.css">
   <style>
-    main.error {
-      min-height: calc(100vh - var(--nav-height));
+    /* footer at the bottom on short pages; only once the body is shown */
+    body.appear:has(main.error) {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
     }
 
-    main.error .error-number {
-      width: 100%;
+    body.appear:has(main.error) > main {
+      flex: 1;
     }
 
-    main.error .error-number text {
-      font-family: monospace;
+    /* no full-height flex centring: content sits in normal flow, so nothing
+       shifts when header, banner and footer load (CLS) */
+    main.error > .section {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+      text-align: center;
+    }
+
+    /* the big number is decoration; the h1 carries the meaning */
+    main.error .error-code {
+      margin: 0;
+      color: var(--brand-deep);
+      font-family: var(--heading-font-family);
+      font-size: clamp(88px, 28vw, 168px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    main.error .error-code::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 6px;
+      margin: 24px auto 0;
+      border-radius: 3px;
+      background-color: var(--accent-color);
+    }
+
+    main.error h1 {
+      font-size: var(--heading-font-size-xl);
+    }
+
+    main.error p {
+      color: var(--dark-color);
+    }
+
+    main.error .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
     }
   </style>
   <link rel="stylesheet" href="/styles/lazy-styles.css">
@@ -58,12 +99,11 @@
   <header></header>
   <main class="error">
     <div class="section">
-      <svg viewBox="1 0 38 18" class="error-number">
-        <text x="0" y="17">404</text>
-      </svg>
-      <h2 class="error-message">Page Not Found</h2>
+      <p class="error-code" aria-hidden="true">404</p>
+      <h1>We can't find that page</h1>
+      <p>The page may have moved, or the link may be out of date. Error 404.</p>
       <p class="button-container">
-        <a href="/" class="button secondary error-button-home">Go home</a>
+        <a href="/" class="button primary error-button-home">Go to the homepage</a>
       </p>
     </div>
   </main>

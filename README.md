@@ -1,8 +1,8 @@
-# Fictional pharma brand site on AEM Edge Delivery Services
+# Lumorena: fictional pharma brand site on AEM Edge Delivery Services
 
 Fictional pharma brand site on AEM Edge Delivery Services, built to get hands-on with EDS.
 
-> **Fictional demo site. Not medical information.** The product is deliberately left unnamed: "[Product]" is a placeholder, so the site can't be mistaken for, or confused with, a real medicine.
+> **Fictional demo site. Not medical information.** Lumorena and Halvren Therapeutics are invented. Before using them I checked that neither matches or sounds like a real drug or pharma company (FDA NDC, Drugs@FDA and drug label data via openFDA, NIH RxNorm, and a web search).
 
 ## Live site
 
@@ -42,6 +42,14 @@ US prescription drug sites must show the drug's risks alongside its benefits ("f
 - Panels have `tabindex="0"`, so a panel with no links in it is still reachable with the keyboard.
 - **The selected tab isn't shown by colour alone (1.4.1):** bold label, a 4 px bar and darker text. Tabs wrap onto a second row instead of scrolling sideways (1.4.10).
 - **Without JavaScript:** EDS hides the whole `<body>` until its scripts run, so no block works with JS turned off. As a fallback, the block first builds plain headed sections and then turns them into tabs: if the tabs code fails, readers get the sections, and printing shows every panel with its heading. A block with a single row stays a plain section. A link to `#…-tab` opens that tab.
+
+### Design: "evergreen & honey"
+
+Deep evergreen for trust, sage-mist panels and soft teal-tinted shadows for calm, honey-gold only as decoration. Every text colour pair was checked before use: all pass AA (lowest: teal links on mist at 5.4:1). Links in running text are underlined (1.4.1), the hero keeps white text at 6.2:1 or better even over a pure white photo (1.4.3), and the current page in the nav is marked with `aria-current="page"` plus weight and a bar, not colour alone. Fonts are system humanist stacks: nothing to download, so no layout shift from font swapping.
+
+### 404 page
+
+One `h1`, the big "404" is decorative (`aria-hidden`), no ISI (an error page makes no product claims), and the "Go back" button is added before first paint so nothing shifts.
 
 ### Demo banner
 
