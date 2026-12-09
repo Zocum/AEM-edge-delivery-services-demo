@@ -10,6 +10,8 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -74,6 +76,22 @@ function buildWidgetAutoBlocks(main) {
 }
 
 /**
+ * Appends the Important Safety Information (isi-tray block) to every page,
+ * unless the page already has one or opts out with `isi: off` metadata.
+ * @param {Element} main The container element
+ */
+function buildIsiAutoBlock(main) {
+  // fragments (nav, footer, the ISI itself) are decorated in detached <main>s
+  if (main !== document.querySelector('main')) return;
+  if (window.location.pathname.startsWith('/fragments/')) return;
+  if (toClassName(getMetadata('isi')) === 'off') return;
+  if (main.querySelector(':scope > div > .isi-tray')) return;
+  const section = document.createElement('div');
+  section.append(buildBlock('isi-tray', ''));
+  main.append(section);
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
@@ -97,6 +115,7 @@ function buildAutoBlocks(main) {
       });
     }
     buildWidgetAutoBlocks(main);
+    buildIsiAutoBlock(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
