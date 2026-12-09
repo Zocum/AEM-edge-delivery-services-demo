@@ -1,0 +1,77 @@
+/* tabs wrap onto more lines instead of scrolling sideways (reflow at 320px) */
+.tabs .tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  border-bottom: 1px solid var(--dark-color);
+}
+
+.tabs .tabs-tab {
+  position: relative;
+  min-height: 48px;
+  margin: 0;
+  border: 0;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--dark-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xs);
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tabs .tabs-tab:hover {
+  color: var(--text-color);
+  text-decoration: underline;
+}
+
+/* selected: weight + colour + a thick bar, so it never relies on colour alone */
+.tabs .tabs-tab[aria-selected="true"] {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.tabs .tabs-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 4px;
+  background-color: var(--link-color);
+}
+
+.tabs .tabs-tab:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: -3px;
+}
+
+.tabs .tabs-panel {
+  padding: 16px 0;
+}
+
+.tabs .tabs-panel > :nth-child(2) {
+  margin-top: 0;
+}
+
+.tabs .tabs-panel:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 4px;
+}
+
+@media (forced-colors: active) {
+  .tabs .tabs-tab[aria-selected="true"]::after {
+    background-color: Highlight;
+  }
+}
+
+/* print: every panel as a plain section with its heading */
+@media print {
+  .tabs .tabs-list {
+    display: none;
+  }
+
+  .tabs .tabs-panel[hidden],
+  .tabs .tabs-panel-heading[hidden] {
+    display: block;
+  }
+}

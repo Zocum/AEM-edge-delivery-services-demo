@@ -84,6 +84,12 @@ body.appear {
   display: block;
 }
 
+/* WCAG 2.4.11: the header is fixed, so keep focused elements clear of it
+   when the browser scrolls them into view (the ISI tray sets the bottom) */
+html {
+  scroll-padding-top: calc(var(--nav-height) + 8px);
+}
+
 header {
   height: var(--nav-height);
 }

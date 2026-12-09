@@ -1,23 +1,6 @@
-const HEADINGS = 'h1, h2, h3, h4, h5, h6';
+import { HEADINGS, getNextHeadingLevel } from '../../scripts/headings.js';
 
 let instanceCount = 0;
-
-/**
- * Picks the heading level for the questions: one below the nearest heading
- * before the block, so the outline never skips a level (WCAG 1.3.1).
- * Headings inside other accordions don't count.
- * @param {Element} block The block element
- * @returns {number} Heading level, 2 to 6
- */
-function getHeadingLevel(block) {
-  const scope = block.closest('main') || document.body;
-  const previous = [...scope.querySelectorAll(HEADINGS)]
-    .filter((h) => !h.closest('.accordion'))
-    // eslint-disable-next-line no-bitwise
-    .filter((h) => h.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING)
-    .pop();
-  return previous ? Math.min(6, Number(previous.tagName[1]) + 1) : 2;
-}
 
 /**
  * Returns the inline content of the question cell. Authors may type plain
@@ -59,7 +42,7 @@ function readRow(row) {
  */
 export default function decorate(block) {
   instanceCount += 1;
-  const level = getHeadingLevel(block);
+  const level = getNextHeadingLevel(block);
   const items = [...block.children].map(readRow)
     .filter((item) => item && item.question.some((n) => n.textContent.trim()));
 
