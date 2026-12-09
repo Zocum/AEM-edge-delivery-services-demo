@@ -7,3 +7,6 @@ package-lock.json
 test/*
 sync-block-collection.sh
 drafts/*
+
+# repo-only documentation (README screenshots), not part of the site
+docs/*

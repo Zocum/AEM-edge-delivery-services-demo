@@ -2,7 +2,7 @@
 
 Fictional pharma brand site on AEM Edge Delivery Services, built to get hands-on with EDS.
 
-> **Fictional demo site. Not medical information.** Lumorena and Halvren Therapeutics are invented. Before using them I checked that neither matches or sounds like a real drug or pharma company (FDA NDC, Drugs@FDA and drug label data via openFDA, NIH RxNorm, and a web search).
+> **Fictional demo site. Not medical information.** Lumorena is an invented name. Before using it I checked that it doesn't match or sound like a real drug (FDA NDC, Drugs@FDA and drug label data via openFDA, NIH RxNorm, and a web search).
 
 ## Live site
 
@@ -10,7 +10,21 @@ Fictional pharma brand site on AEM Edge Delivery Services, built to get hands-on
 - Preview: https://main--aem-edge-delivery-services-demo--zocum.aem.page/
 - Pages: [Home](https://main--aem-edge-delivery-services-demo--zocum.aem.live/) · [Side effects & safety](https://main--aem-edge-delivery-services-demo--zocum.aem.live/side-effects) · [FAQ](https://main--aem-edge-delivery-services-demo--zocum.aem.live/faq)
 
-<!-- TODO: screenshots (desktop + mobile) and the PageSpeed Insights result -->
+![Lumorena homepage on desktop: evergreen hero, demo banner, and the collapsed Important Safety Information tray at the bottom](docs/screenshots/site-home-desktop.png)
+
+| Homepage, mobile | Tabs: side effects | ISI tray expanded |
+|---|---|---|
+| ![Homepage on a phone with the collapsed ISI tray](docs/screenshots/site-home-mobile.png) | ![Side effects page with the Serious tab selected](docs/screenshots/site-side-effects-mobile.png) | ![FAQ page on a phone with the ISI tray expanded over the content](docs/screenshots/site-isi-tray-expanded-mobile.png) |
+
+![FAQ page on desktop with the first question open](docs/screenshots/site-faq-desktop.png)
+
+**PageSpeed Insights** on the live homepage:
+
+| Mobile | Desktop |
+|---|---|
+| ![PageSpeed Insights, mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 66](docs/screenshots/pagespeed-home-mobile.png) | ![PageSpeed Insights, desktop: Performance 100, Accessibility 100, Best Practices 100, SEO 66](docs/screenshots/pagespeed-home-desktop.png) |
+
+SEO 66 is expected on `*.aem.live`, see [Testing](#testing).
 
 ## What's in here
 
@@ -75,7 +89,18 @@ The front-end skills carry over directly: accessible vanilla JS and CSS componen
 
 - `npm run lint` (ESLint airbnb-base + Stylelint standard) is clean.
 - Every block was tested in headless Chrome at 1440×900, 320×640 and 640×400 (≈ 200 % zoom on a laptop): axe-core with 0 violations; a full Tab and Shift+Tab walk checking that no focused element is hidden behind the tray or the header; keyboard interaction for every key in each pattern; reflow; duplicate IDs; layout shift.
-<!-- TODO: PageSpeed Insights (mobile + desktop) on .aem.live, axe CLI per page, VoiceOver check -->
+- On the live site (`.aem.live`), Home, FAQ, Side effects and the 404 page at 1440, 390, 320 and 640×400: axe 0 violations, visible focus on every Tab stop, nothing obscured on forward or backward Tab walks, no horizontal scrolling.
+
+**Lighthouse on `.aem.live`** (the engine behind PageSpeed Insights, same mobile throttling):
+
+| Page | Mobile P / A / BP / SEO | Desktop P / A / BP / SEO | Mobile LCP · CLS |
+|---|---|---|---|
+| Home | 100 / 100 / 100 / 66 | 100 / 100 / 100 / 66 | 0.9 s · 0 |
+| Side effects | 100 / 100 / 100 / 66 | 100 / 100 / 100 / 66 | 0.9 s · 0 |
+| FAQ | 100 / 100 / 100 / 66 | 100 / 100 / 100 / 66 | 0.9 s · 0 |
+
+**Why SEO shows 66:** every other SEO audit passes. The one that fails is "page is blocked from indexing", because `*.aem.page` and `*.aem.live` always send `x-robots-tag: noindex, nofollow` and a disallow-all `robots.txt`. That's deliberate on Adobe's side: they are origin domains, and indexing them would compete with the real site as duplicate content (see the [Go-Live Checklist](https://www.aem.live/docs/go-live-checklist)). With a production domain in front, the site serves its own `robots.txt` and SEO scores 100.
+<!-- TODO: VoiceOver check -->
 
 ## Run it locally
 
