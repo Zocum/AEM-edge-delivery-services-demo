@@ -329,3 +329,19 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+/* site-wide "fictional demo" notice (built in scripts.js) */
+.demo-banner {
+  background-color: var(--text-color);
+  color: var(--background-color);
+  font-size: var(--body-font-size-xs);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.demo-banner p {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  font-weight: 600;
+}

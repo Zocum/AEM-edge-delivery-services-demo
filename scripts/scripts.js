@@ -175,12 +175,31 @@ export function decorateMain(main) {
 }
 
 /**
+ * Adds the site-wide "fictional demo" notice between header and main.
+ * Runs before the body is shown, so it causes no layout shift.
+ * @param {Document} doc The document
+ */
+function buildDemoBanner(doc) {
+  const main = doc.querySelector('main');
+  if (!main || doc.querySelector('.demo-banner')) return;
+  const banner = document.createElement('section');
+  banner.className = 'demo-banner';
+  // a labelled section is a region landmark, so the notice isn't orphan content
+  banner.setAttribute('aria-label', 'Demo notice');
+  const text = document.createElement('p');
+  text.textContent = 'Fictional demo site. Not medical information.';
+  banner.append(text);
+  main.before(banner);
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  buildDemoBanner(doc);
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
